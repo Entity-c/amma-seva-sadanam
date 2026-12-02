@@ -9,7 +9,7 @@ import {
 } from "node:crypto";
 import { settings, content, docs } from "./seed.mjs";
 export const root = path.resolve(import.meta.dirname, "..");
-export const data = path.join(root, ".local");
+export const data = path.resolve(root, process.env.DATA_DIR || ".local");
 await mkdir(path.join(data, "uploads"), { recursive: true });
 export const db = new DatabaseSync(path.join(data, "content.sqlite"));
 db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;

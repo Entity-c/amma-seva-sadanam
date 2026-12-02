@@ -63,7 +63,12 @@ function auth(req) {
   if (!u) throw error("Please sign in to continue.", 401);
   return u;
 }
-export async function route(req, res, url, { dev = false } = {}) {
+export async function route(
+  req,
+  res,
+  url,
+  { dev = false, editorEnabled = false } = {},
+) {
   const p = url.pathname;
   if (
     !p.startsWith("/api/") &&
@@ -73,6 +78,10 @@ export async function route(req, res, url, { dev = false } = {}) {
   )
     return false;
   try {
+    if (!editorEnabled && p.startsWith("/api/") && p !== "/api/content") {
+      reply(res, 404, { error: "Not found." });
+      return true;
+    }
     if (!["GET", "HEAD"].includes(req.method)) {
       if (req.headers.origin !== url.origin)
         throw error("Request origin is not allowed.", 403);
@@ -107,18 +116,15 @@ export async function route(req, res, url, { dev = false } = {}) {
       return true;
     }
     if (p === "/api/login" && req.method === "POST") {
-      const { email, password } = JSON.parse(
+      const { email: inputEmail, password } = JSON.parse(
         (await body(req, 12000)).toString(),
       );
-      const key = digest(
-        (req.socket.remoteAddress || "") + String(email).toLowerCase(),
-      );
+      const email = String(inputEmail).toLowerCase().trim();
+      const key = digest((req.socket.remoteAddress || "") + "\n" + email);
       const a = db.prepare("SELECT * FROM login_attempts WHERE key=?").get(key);
       if (a && a.reset > Date.now() && a.count >= 8)
         throw error("Too many attempts. Try again in 15 minutes.", 429);
-      const u = db
-        .prepare("SELECT * FROM users WHERE email=?")
-        .get(String(email).toLowerCase().trim());
+      const u = db.prepare("SELECT * FROM users WHERE email=?").get(email);
       if (!u || !passwordMatches(String(password), u)) {
         db.prepare(
           "INSERT INTO login_attempts(key,count,reset) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN reset<? THEN 1 ELSE count+1 END,reset=CASE WHEN reset<? THEN excluded.reset ELSE reset END",
@@ -442,7 +448,11 @@ export async function route(req, res, url, { dev = false } = {}) {
       let file, type;
       if (p.startsWith("/media/")) {
         const m = get(p.slice(7));
-        if (!m || m.kind !== "media" || (!session(req) && !mediaVisible(m)))
+        if (
+          !m ||
+          m.kind !== "media" ||
+          (!mediaVisible(m) && !(editorEnabled && session(req)))
+        )
           throw error("Media not found.", 404);
         file =
           m.variants?.find((v) => v.width === Number(url.searchParams.get("w")))
@@ -452,7 +462,11 @@ export async function route(req, res, url, { dev = false } = {}) {
         const d = p.startsWith("/_files/")
           ? all("documents").find((d) => d.legacy === p.split("/").at(-1))
           : all("documents").find((d) => d.slug === p.split("/")[2]);
-        if (!d || (d.status !== "published" && !session(req)) || !d.file)
+        if (
+          !d ||
+          (d.status !== "published" && !(editorEnabled && session(req))) ||
+          !d.file
+        )
           throw error("Document not available. Please contact the home.", 404);
         if (p.startsWith("/_files/")) {
           res.writeHead(301, {

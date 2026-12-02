@@ -8,6 +8,15 @@ import { route } from "./api.mjs";
 const production = process.argv.includes("--production"),
   port = Number(process.env.PORT || 4173),
   host = process.env.HOST || "127.0.0.1";
+const publicOrigin = process.env.PUBLIC_ORIGIN;
+const editorEnabled = !production || process.env.ENABLE_EDITOR === "true";
+if (production && (publicOrigin || editorEnabled || host !== "127.0.0.1")) {
+  const origin = publicOrigin && new URL(publicOrigin);
+  if (!origin || origin.protocol !== "https:" || origin.origin !== publicOrigin)
+    throw new Error(
+      "Set PUBLIC_ORIGIN to the full HTTPS origin, without a trailing slash.",
+    );
+}
 const vite = production
   ? null
   : await createVite({ server: { middlewareMode: true }, appType: "custom" });
@@ -22,9 +31,7 @@ const server = http.createServer(async (req, res) => {
   try {
     url = new URL(
       req.url,
-      production && process.env.PUBLIC_ORIGIN
-        ? process.env.PUBLIC_ORIGIN
-        : `http://${req.headers.host}`,
+      production && publicOrigin ? publicOrigin : `http://${req.headers.host}`,
     );
     decodedPath = decodeURIComponent(url.pathname);
   } catch {
@@ -47,12 +54,17 @@ const server = http.createServer(async (req, res) => {
     "Permissions-Policy",
     "camera=(), microphone=(), geolocation=()",
   );
+  if (!editorEnabled && decodedPath.startsWith("/admin")) {
+    res.writeHead(404, { "Cache-Control": "no-store" });
+    res.end("Not found");
+    return;
+  }
   if (!["localhost", "127.0.0.1"].includes(url.hostname) && !production) {
     res.writeHead(403);
     res.end("Local preview only.");
     return;
   }
-  if (await route(req, res, url, { dev: !production })) return;
+  if (await route(req, res, url, { dev: !production, editorEnabled })) return;
   if (redirects[url.pathname]) {
     res.writeHead(301, { Location: redirects[url.pathname] });
     res.end();

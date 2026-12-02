@@ -2,6 +2,12 @@
 
 Working public website and private content manager, built from the approved UI draft. Original organization photography is bundled as responsive WebP assets. The first-anniversary video and a supplied Lions Club video are integrated.
 
+## Download and customize
+
+Download a ZIP from **Code → Download ZIP** if you have access to the private GitHub repository, or use the ZIP sent to you by the project owner. Extract it and open the folder containing `package.json`. You can give that folder to a developer or open it in a coding agent. Tell them what you want to change, and point them to `AGENTS.md` for project instructions and this README for deployment.
+
+For design changes, start with `src/PublicSite.jsx` and `src/styles.css`. For content that should ship with a fresh installation, use `server/seed.mjs` and `seed/`. Once the site has its own database, changes to seed files do not overwrite its existing content. Ask your developer or agent to preview the changes locally before using them on your domain.
+
 ## Run
 
 Use Node.js 24 or newer and pnpm 11.25.0.
@@ -22,13 +28,35 @@ The full application uses React/Vite with server rendering, Node HTTP and persis
 
 `pnpm preview` is the Vite static preview only. Use `pnpm dev` or `pnpm start` for the full CMS and guarded document/media delivery. The retained `worker/` starter is a static Sites packaging adapter, not the deployment target for this Node/SQLite application.
 
-## Staff accounts and storage
+## Host on your domain
 
-Production accounts are created by the server administrator using `node server/create-admin.mjs staff@example.org`, with a password of at least 14 characters supplied through stdin. The command does not log the password. No real organization account or password has been configured. Staff credentials use salted scrypt hashes; sessions are HttpOnly, SameSite cookies with server-side expiry and CSRF protection.
+Use a host that can run a Node.js 24 server continuously and attach persistent storage. Install dependencies with `pnpm install --frozen-lockfile`, then build with `pnpm build`. Set these variables in the hosting dashboard or service configuration and use `pnpm start` as the start command.
 
-Runtime data is in `.local/content.sqlite` and `.local/uploads/`. Back up both together. They are excluded from source control and the handoff archive. This repository starts with public content and an empty resident list. Add profiles through the private editor.
+| Setting | Value |
+| --- | --- |
+| `PUBLIC_ORIGIN` | Your exact public HTTPS address, such as `https://www.ammasevasadanam.org`, without a trailing slash |
+| `DATA_DIR` | Absolute path to a private, writable persistent disk directory outside the web root |
+| `HOST` | Use `0.0.0.0` if required by your host. For a reverse proxy on the same machine, keep the default of `127.0.0.1`. |
+| `PORT` | The internal port assigned by your host or used by your reverse proxy |
 
-For a hosted release, use a Node host with a persistent filesystem, HTTPS, and `PUBLIC_ORIGIN=https://www.ammasevasadanam.org` (or the staging origin). `HOST` and `PORT` configure the listener. Set `HOST=0.0.0.0` only where the hosting environment requires it. Secure cookies activate when HTTPS is configured through `PUBLIC_ORIGIN`. Production responses have a restrictive content security policy.
+Add the domain in your hosting dashboard, point the domain's DNS records to the values supplied by the host, and enable HTTPS. Keep existing mail records when editing DNS. Route web traffic through the HTTPS frontend to the Node server. If you manage your own proxy, keep the internal Node port private. A static host such as GitHub Pages cannot run this application.
+
+With the default production settings, visitors can browse the site and open public documents. The login page and editing API are disabled. Leave `ENABLE_EDITOR` unset to keep the entire site read-only. Serve one application instance per SQLite database. Back up `content.sqlite` and `uploads/` from `DATA_DIR` together with the app stopped, or use a consistent storage snapshot. The local default is `.local/`.
+
+## Optional owner-only editing
+
+If the owner later wants to edit, create exactly one account on the server. Use the same `DATA_DIR` as the running app and replace the example email with the owner's email. In Bash, this prompts for a unique password of at least 14 characters without echoing it or putting it in shell history.
+
+```bash
+read -rsp 'New owner password: ' owner_password
+printf '\n'
+printf '%s' "$owner_password" | node server/create-admin.mjs owner@example.org
+unset owner_password
+```
+
+Set `ENABLE_EDITOR=true`, restart the production service, and sign in at `/admin/login` on the HTTPS domain. There is no public sign-up. Use a password manager and keep the server and hosting account under the owner's control. If your host provides an access gate with MFA, it can add protection for the admin UI and editing API. Remove `ENABLE_EDITOR` and restart to close editing access again.
+
+The login uses salted scrypt password hashes, Secure and HttpOnly session cookies over HTTPS, sign-in rate limits, and CSRF checks for edits. This repository starts with public content and an empty resident list.
 
 ## Editing
 
