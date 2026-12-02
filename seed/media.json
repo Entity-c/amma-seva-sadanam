@@ -1,0 +1,506 @@
+[
+  {
+    "id": "logo",
+    "title": "Amma Seva Sadanam logo",
+    "alt": "Amma Seva Sadanam logo",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "logo-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "logo-480.webp",
+        "bytes": 12406
+      },
+      {
+        "width": 900,
+        "file": "logo-900.webp",
+        "bytes": 12406
+      },
+      {
+        "width": 1600,
+        "file": "logo-1600.webp",
+        "bytes": 12406
+      }
+    ],
+    "width": 408,
+    "height": 408,
+    "sha256": "bb2f5271a503c652586a5ef60f4854bfe5a01af5b60112c4604c17053436a134"
+  },
+  {
+    "id": "building",
+    "title": "The entrance to Amma Seva Sadanam in Aswaraopeta",
+    "alt": "The entrance to Amma Seva Sadanam in Aswaraopeta",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "building-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "building-480.webp",
+        "bytes": 37608
+      },
+      {
+        "width": 900,
+        "file": "building-900.webp",
+        "bytes": 122184
+      },
+      {
+        "width": 1600,
+        "file": "building-1600.webp",
+        "bytes": 346614
+      }
+    ],
+    "width": 4080,
+    "height": 3072,
+    "sha256": "5c677e2c36ada33d6c6cd1fd119ee22a2e66670dc5a19d3a3e295da457e30513"
+  },
+  {
+    "id": "hero",
+    "title": "Residents and a visitor sharing a moment outside the home",
+    "alt": "Residents and a visitor sharing a moment outside the home",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "hero-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "hero-480.webp",
+        "bytes": 44272
+      },
+      {
+        "width": 900,
+        "file": "hero-900.webp",
+        "bytes": 115638
+      },
+      {
+        "width": 1600,
+        "file": "hero-1600.webp",
+        "bytes": 250130
+      }
+    ],
+    "width": 4080,
+    "height": 3072,
+    "sha256": "0ca2c2cd01c14f1de64245fc3640792e1dd076146097e78d88dbcacb34f02cdb"
+  },
+  {
+    "id": "independence",
+    "title": "Residents and visitors gathered for Independence Day",
+    "alt": "Residents and visitors gathered for Independence Day",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "independence-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "independence-480.webp",
+        "bytes": 48994
+      },
+      {
+        "width": 900,
+        "file": "independence-900.webp",
+        "bytes": 154344
+      },
+      {
+        "width": 1600,
+        "file": "independence-1600.webp",
+        "bytes": 421738
+      }
+    ],
+    "width": 4080,
+    "height": 3072,
+    "sha256": "f616284cf1e8cc4f9a86b7f109d455099c9710221a2edc60bcbb87ae9d0d667e"
+  },
+  {
+    "id": "flag",
+    "title": "The Indian flag above a gathering at the home",
+    "alt": "The Indian flag above a gathering at the home",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "flag-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "flag-480.webp",
+        "bytes": 86522
+      },
+      {
+        "width": 900,
+        "file": "flag-900.webp",
+        "bytes": 273820
+      },
+      {
+        "width": 1600,
+        "file": "flag-1600.webp",
+        "bytes": 700066
+      }
+    ],
+    "width": 3072,
+    "height": 4080,
+    "sha256": "d6b156e28de0d0655ebfdc1216ce91bed8c475113f2b3d0f2c2b0a5224190ea9"
+  },
+  {
+    "id": "gathering",
+    "title": "Visitors joining a celebration at the home",
+    "alt": "Visitors joining a celebration at the home",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "gathering-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "gathering-480.webp",
+        "bytes": 88150
+      },
+      {
+        "width": 900,
+        "file": "gathering-900.webp",
+        "bytes": 274272
+      },
+      {
+        "width": 1600,
+        "file": "gathering-1600.webp",
+        "bytes": 692872
+      }
+    ],
+    "width": 3072,
+    "height": 4080,
+    "sha256": "a2d48b3931207de8270fa73ef181261b8f6dec2d728d46a5e5a9ebedff341f0f"
+  },
+  {
+    "id": "medical-2019",
+    "title": "A medical camp visit to the home",
+    "alt": "A medical camp visit to the home",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "medical-2019-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "medical-2019-480.webp",
+        "bytes": 24238
+      },
+      {
+        "width": 900,
+        "file": "medical-2019-900.webp",
+        "bytes": 58038
+      },
+      {
+        "width": 1600,
+        "file": "medical-2019-1600.webp",
+        "bytes": 118934
+      }
+    ],
+    "width": 5312,
+    "height": 2988,
+    "sha256": "4f00a24c3252067e1e3c1ef51bc36126d499fcc419f01c54e166c07bf2ccf65a"
+  },
+  {
+    "id": "medical-2023",
+    "title": "Visitors taking part in a medical camp",
+    "alt": "Visitors taking part in a medical camp",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "medical-2023-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "medical-2023-480.webp",
+        "bytes": 25384
+      },
+      {
+        "width": 900,
+        "file": "medical-2023-900.webp",
+        "bytes": 75782
+      },
+      {
+        "width": 1600,
+        "file": "medical-2023-1600.webp",
+        "bytes": 201120
+      }
+    ],
+    "width": 4080,
+    "height": 1836,
+    "sha256": "0a7f65a0967db1c7cef0632b2c7858647a750b5d106385a659178c2a00830656"
+  },
+  {
+    "id": "medical-2024",
+    "title": "A community visit inside the home",
+    "alt": "A community visit inside the home",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "medical-2024-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "medical-2024-480.webp",
+        "bytes": 27234
+      },
+      {
+        "width": 900,
+        "file": "medical-2024-900.webp",
+        "bytes": 65152
+      },
+      {
+        "width": 1600,
+        "file": "medical-2024-1600.webp",
+        "bytes": 146168
+      }
+    ],
+    "width": 3072,
+    "height": 4080,
+    "sha256": "132b72dd5cd70bef3e839038574f1059917c575c7816a18f17801f49fd0ebdf9"
+  },
+  {
+    "id": "medical",
+    "title": "Residents and visitors at a medical camp inside the home",
+    "alt": "Residents and visitors at a medical camp inside the home",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "medical-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "medical-480.webp",
+        "bytes": 23188
+      },
+      {
+        "width": 900,
+        "file": "medical-900.webp",
+        "bytes": 61598
+      },
+      {
+        "width": 1600,
+        "file": "medical-1600.webp",
+        "bytes": 140210
+      }
+    ],
+    "width": 4000,
+    "height": 3000,
+    "sha256": "bc47c2defce0494b610886da66746dc9d5c22277891d8ae7598b8e27aa00b5f1"
+  },
+  {
+    "id": "medical2",
+    "title": "A visitor speaking with residents at a medical camp",
+    "alt": "A visitor speaking with residents at a medical camp",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "medical2-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "medical2-480.webp",
+        "bytes": 24056
+      },
+      {
+        "width": 900,
+        "file": "medical2-900.webp",
+        "bytes": 60238
+      },
+      {
+        "width": 1600,
+        "file": "medical2-1600.webp",
+        "bytes": 126750
+      }
+    ],
+    "width": 4000,
+    "height": 3000,
+    "sha256": "38a38acd67474aad1c79fdd367c141f5138f4aa89e30c2461b33d5e10c075861"
+  },
+  {
+    "id": "lions-2016",
+    "title": "A Lions Club visitor at the home",
+    "alt": "A Lions Club visitor at the home",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "lions-2016-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "lions-2016-480.webp",
+        "bytes": 26410
+      },
+      {
+        "width": 900,
+        "file": "lions-2016-900.webp",
+        "bytes": 59520
+      },
+      {
+        "width": 1600,
+        "file": "lions-2016-1600.webp",
+        "bytes": 118334
+      }
+    ],
+    "width": 2048,
+    "height": 1536,
+    "sha256": "1e1b9688f0692a577a8c76264cdfcf54c36cd443e8efe103cda58c1de3559867"
+  },
+  {
+    "id": "lions",
+    "title": "Lions Club visitors serving food at a gathering",
+    "alt": "Lions Club visitors serving food at a gathering",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "lions-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "lions-480.webp",
+        "bytes": 25294
+      },
+      {
+        "width": 900,
+        "file": "lions-900.webp",
+        "bytes": 72420
+      },
+      {
+        "width": 1600,
+        "file": "lions-1600.webp",
+        "bytes": 187034
+      }
+    ],
+    "width": 4624,
+    "height": 2084,
+    "sha256": "1df3742622dc7cbb4123d5bf411e160ef2911a001a0584d688c97190001ec60e"
+  },
+  {
+    "id": "lions2",
+    "title": "Community members outside the home",
+    "alt": "Community members outside the home",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "lions2-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "lions2-480.webp",
+        "bytes": 25522
+      },
+      {
+        "width": 900,
+        "file": "lions2-900.webp",
+        "bytes": 77918
+      },
+      {
+        "width": 1600,
+        "file": "lions2-1600.webp",
+        "bytes": 227198
+      }
+    ],
+    "width": 4624,
+    "height": 2084,
+    "sha256": "62ee0df48c29f5ef719b68a1996fbf6d06ace22760b5002915e360ff89f045b7"
+  },
+  {
+    "id": "old-home",
+    "title": "A group outside the home in the website archive",
+    "alt": "A group outside the home in the website archive",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "old-home-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "old-home-480.webp",
+        "bytes": 35436
+      },
+      {
+        "width": 900,
+        "file": "old-home-900.webp",
+        "bytes": 95272
+      },
+      {
+        "width": 1600,
+        "file": "old-home-1600.webp",
+        "bytes": 105470
+      }
+    ],
+    "width": 960,
+    "height": 720,
+    "sha256": "ab8c0f35f0a5b5268497450ea18f9c20028d687933643c5cee5cd5cdbf713ec2"
+  },
+  {
+    "id": "daily-life",
+    "title": "Residents and visitors sharing time inside the home",
+    "alt": "Residents and visitors sharing time inside the home",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "daily-life-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "daily-life-480.webp",
+        "bytes": 31892
+      },
+      {
+        "width": 900,
+        "file": "daily-life-900.webp",
+        "bytes": 82908
+      },
+      {
+        "width": 1600,
+        "file": "daily-life-1600.webp",
+        "bytes": 92432
+      }
+    ],
+    "width": 960,
+    "height": 720,
+    "sha256": "ee8ea312c34424272fe01708f6938bfc448ec2b505f42d0ee0bb8b175dbdc3a6"
+  },
+  {
+    "id": "anniversary",
+    "title": "The first-anniversary video from the website archive",
+    "alt": "The first-anniversary video from the website archive",
+    "caption": "",
+    "status": "published",
+    "kind": "image",
+    "file": "anniversary-1600.webp",
+    "variants": [
+      {
+        "width": 480,
+        "file": "anniversary-480.webp",
+        "bytes": 27950
+      },
+      {
+        "width": 900,
+        "file": "anniversary-900.webp",
+        "bytes": 27950
+      },
+      {
+        "width": 1600,
+        "file": "anniversary-1600.webp",
+        "bytes": 27950
+      }
+    ],
+    "width": 480,
+    "height": 360,
+    "sha256": "8c07e71ceea438bdbd71148932c239b1d01dce3519bef966c687e39e95113a36"
+  },
+  {
+    "id": "lions-visit-video",
+    "kind": "video",
+    "title": "Lions Club visit video",
+    "alt": "Community visitors sharing a meal at the home",
+    "status": "published",
+    "file": "lions-visit-video.mp4",
+    "type": "video/mp4",
+    "bytes": 25708810,
+    "variants": []
+  }
+]

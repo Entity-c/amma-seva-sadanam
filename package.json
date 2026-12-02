@@ -1,0 +1,26 @@
+{
+  "name": "amma-site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/dev.mjs",
+    "build": "vite build && node scripts/prepare-sites-build.mjs && vite build --ssr src/entry-server.jsx --outDir dist/ssr",
+    "start": "node server/dev.mjs --production",
+    "test": "node --test tests/cms.test.mjs",
+    "preview": "vite preview",
+    "test:sites": "node --test tests/sites-worker.test.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "5.0.4",
+    "vite": "6.4.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
