@@ -43,6 +43,14 @@ Add the domain in your hosting dashboard, point the domain's DNS records to the 
 
 With the default production settings, visitors can browse the site and open public documents. The login page and editing API are disabled. Leave `ENABLE_EDITOR` unset to keep the entire site read-only. Serve one application instance per SQLite database. Back up `content.sqlite` and `uploads/` from `DATA_DIR` together with the app stopped, or use a consistent storage snapshot. The local default is `.local/`.
 
+## Host on Cloudflare (read-only)
+
+Cloudflare Workers cannot run the Node/SQLite server, so `pnpm build:cloudflare` builds a read-only copy of the public site instead. It starts the production server against a fresh database seeded from `server/seed.mjs` and `seed/`, saves every public page, `/api/content`, the published photos, videos and documents into `dist/cloudflare/`, and stops. `worker/cloudflare.js` serves those files at the same URLs, including `/media/<id>?w=<width>`, `/documents/<slug>/file`, old `/_files/` links and the old Wix redirects. `wrangler.jsonc` holds the Cloudflare settings.
+
+In Cloudflare, connect this repository under **Workers & Pages → Create → Import a repository**, with build command `pnpm build:cloudflare` and deploy command `npx wrangler deploy`. Add the build variable `NODE_VERSION` with the value `24` in the Worker's **Settings → Build → Variables and secrets**. Every push to the production branch rebuilds and redeploys the site.
+
+The `/admin` editor and all other APIs return 404 on Cloudflare. To change content, edit `server/seed.mjs` or `seed/` and push. Because each build starts from a fresh seeded database, the seed files are the source of truth for the Cloudflare site. To check the result locally, run `pnpm build:cloudflare` and then `npx wrangler dev`.
+
 ## Optional owner-only editing
 
 If the owner later wants to edit, create exactly one account on the server. Use the same `DATA_DIR` as the running app and replace the example email with the owner's email. In Bash, this prompts for a unique password of at least 14 characters without echoing it or putting it in shell history.

@@ -1,0 +1,15 @@
+// Cloudflare Workers deployment of the read-only public site.
+// Build: pnpm build:cloudflare   Deploy: npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "amma-seva-sadanam",
+  "main": "worker/cloudflare.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "dist/cloudflare",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

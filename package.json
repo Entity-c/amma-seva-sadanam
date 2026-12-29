@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node server/dev.mjs",
     "build": "vite build && node scripts/prepare-sites-build.mjs && vite build --ssr src/entry-server.jsx --outDir dist/ssr",
+    "build:cloudflare": "pnpm build && node scripts/export-cloudflare.mjs",
     "start": "node server/dev.mjs --production",
     "test": "node --test tests/cms.test.mjs",
     "preview": "vite preview",
